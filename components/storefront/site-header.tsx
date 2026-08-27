@@ -1,6 +1,13 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 
+import { getCartCount, useCart } from "./cart-store";
+
 export function SiteHeader() {
+    const cartItems = useCart();
+    const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
+
     return (
         <header className="border-b border-border bg-background/90 backdrop-blur-sm">
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
@@ -16,7 +23,7 @@ export function SiteHeader() {
                         Browse
                     </Button>
                     <Button variant="secondary" size="sm">
-                        Cart (0)
+                        Cart ({cartCount})
                     </Button>
                 </div>
             </div>
