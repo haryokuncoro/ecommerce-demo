@@ -1,122 +1,132 @@
-# E-commerce Marketplace Demo Requirements
+# E-commerce Marketplace Demo - Task Prompt
 
-## 1. Project Overview
+Build a simple e-commerce marketplace demo as an MVP. Keep the implementation focused, clean, and easy to review. Do not build a production-grade commerce backend. Use mock data, local state, and small reusable UI components.
 
-This project is a simple e-commerce marketplace demo for browsing and purchasing products online. The application allows users to view products, search for specific items, add them to a cart, complete checkout, and review transaction history.
+## Objective
 
-## 2. Goal
+Create a working frontend demo where a user can browse products, search for items, add them to a cart, go through checkout, and see transaction history. The goal is to validate the shopping flow, not to build a full backend-powered store.
 
-Create a lightweight marketplace interface that demonstrates core shopping flow and user experience for an online store.
+## Working Style
 
-## 3. MVP Scope and Constraints
+Break the work into small tasks and commit each task separately. Do not group multiple features into one big commit. Each task should be focused, reviewable, and testable on its own.
 
-- This project is an MVP and should focus on the core user flow only.
-- No real database is required for this phase.
-- Product data may be stored as static mock data or in local state.
-- Backend integration, authentication, and persistent storage are not required unless explicitly requested later.
-- The priority is to validate the product browsing, cart, checkout, and transaction UX in a simple working prototype.
+## MVP Scope
 
-## 4. Target Users
+### Task 1: Project setup and base UI
 
-- End users browsing products
-- Customers placing orders
-- Users reviewing transaction status and order history
+- Set up the Next.js app structure.
+- Create the base layout and page shell.
+- Apply basic styling using Tailwind.
+- Keep the app simple and easy to navigate.
+- Commit this as a small initial setup task.
 
-## 5. Functional Requirements
+### Task 2: Product catalog page
 
-### 5.1 Product Listing
+- Create a product listing page.
+- Display product cards with image, name, price, and short description.
+- Use static mock product data.
+- Make sure the catalog looks clean and responsive.
+- Commit after the catalog is working.
 
-- The system shall display a list of available products.
-- Each product item shall include at least: name, price, image, and short description.
-- Users shall be able to browse all products on the main catalog page.
+### Task 3: Product search
 
-### 5.2 Product Search
+- Add a search field to the catalog.
+- Use exact keyword matching for the demo.
+- Show an empty state when no products match.
+- Keep this logic simple and lightweight.
+- Commit as a separate search task.
 
-- Users shall be able to search products by keyword.
-- Search behavior shall use exact keyword matching for the demo.
-- If no products match the search, the system shall show a clear empty state message.
+### Task 4: Product detail page
 
-### 5.3 Product Detail
+- Add a product detail view.
+- Show product image, title, price, description, and quantity options if needed.
+- Include an Add to Cart action.
+- Keep the page minimal and focused on the purchase decision.
+- Commit after the detail flow works.
 
-- Users shall be able to open a product detail page.
-- The detail page shall show product information such as title, price, description, and image.
-- Users shall be able to add the product directly from the detail page.
+### Task 5: Cart page and quantity controls
 
-### 5.4 Shopping Cart
+- Build a cart page.
+- Show selected products, quantity, price, and total.
+- Allow users to increase and decrease quantities.
+- Allow users to remove items from the cart.
+- Keep cart state in memory for this MVP.
+- Commit this as the cart task.
 
-- Users shall be able to add products to the cart.
-- The cart page shall display all selected items.
-- Users shall be able to increase or decrease item quantity.
-- Users shall be able to remove items from the cart.
-- The cart page shall show the subtotal and total amount.
+### Task 6: Checkout page
 
-### 5.5 Checkout
-
-- Users shall be able to proceed from the cart to checkout.
-- Checkout shall include:
+- Create a checkout page with fields for:
   - shipping address
   - shipping method
   - payment method
-- Users shall be able to place an order by selecting Buy.
-- After a successful purchase, the user shall be redirected to a transaction page.
+- Keep the form simple and user-friendly.
+- Add a Buy button to submit the order.
+- Simulate a successful purchase in the UI.
+- Commit after checkout flow is working.
 
-### 5.6 Transaction Flow
+### Task 7: Transaction flow
 
-- The system shall create a transaction record after checkout completes.
-- Users shall be able to view transaction details, including product information and order summary.
-- Users shall be able to access transaction history to review previous purchases.
+- After purchase, redirect or navigate to a transaction page.
+- Show transaction details such as order summary and purchased items.
+- Display a confirmation state that feels clear and complete.
+- Commit this as the transaction confirmation task.
 
-## 6. User Stories
+### Task 8: Transaction history
 
-- As a customer, I want to view a list of products so I can browse available items.
-- As a customer, I want to search for a specific product so I can find it quickly.
-- As a customer, I want to view product details so I can decide whether to buy it.
-- As a customer, I want to add products to my cart so I can purchase them later.
-- As a customer, I want to adjust item quantities so I can manage my order.
-- As a customer, I want to complete checkout so I can place my order.
-- As a customer, I want to see transaction details so I can confirm my purchase.
-- As a customer, I want to view transaction history so I can track previous orders.
+- Add a transaction history view.
+- Show previous orders in a simple list or table.
+- Allow users to open a specific transaction detail page.
+- Use mock data for this demo.
+- Commit separately from the checkout flow.
 
-## 7. Non-Functional Requirements
+## Requirements and Constraints
 
-- The application should be responsive and usable on desktop and mobile screens.
-- The interface should be simple, clean, and easy to navigate.
-- Page transitions and interactions should feel fast and smooth.
-- The codebase should be maintainable and organized for future feature expansion.
+- Build this as an MVP, not a full production e-commerce system.
+- No real database is required.
+- No authentication is required.
+- No real payment gateway integration is required.
+- Use mock or static data for products, cart, and transactions.
+- Keep business logic simple and focused on the user flow.
+- Prefer reusability and clarity over unnecessary complexity.
 
-## 8. Acceptance Criteria
+## UI and Code Standards
 
-- Users can browse products from the main page.
-- Users can search for a product using an exact keyword.
-- Users can open and view a product detail page.
-- Users can add items to the cart and update quantity.
-- Users can complete checkout with address, shipping, and payment information.
-- After purchase, users are redirected to a transaction page.
-- Users can view transaction details and transaction history.
+- Use Next.js App Router best practices.
+- Prefer server components by default.
+- Use client components only when interactivity is required.
+- Use Shadcn UI for reusable UI patterns.
+- Use Radix UI primitives for accessible interactive elements like dialogs, popovers, and form controls.
+- Keep reusable UI pieces in `components/ui/`.
+- Reuse shared components instead of building repeated custom markup.
+- Use Tailwind for styling.
 
-## 9. Scope
+## Acceptance Criteria
 
-In scope:
+- A user can browse the product list.
+- A user can search for products using exact keyword matching.
+- A user can open a product detail page.
+- A user can add products to the cart.
+- A user can change product quantity in the cart.
+- A user can complete checkout with address, shipping, and payment information.
+- A user can see a transaction confirmation after purchase.
+- A user can view transaction history and details.
 
-- product browsing
-- product search
-- product detail
-- cart management
-- checkout process
-- transaction page
-- transaction history
+## Non-Functional Expectations
 
-Out of scope for this demo:
+- The interface should be responsive and easy to use on desktop and mobile.
+- The design should be clean, simple, and modern.
+- The code should stay maintainable and easy for future updates.
+- Avoid over-engineering and keep scope focused on the MVP.
 
-- user authentication
-- real payment gateway integration
-- admin dashboard
-- inventory backend and database persistence beyond demo behavior
+## Out of Scope for This Version
 
-## 10. Assumptions
+- Real database setup
+- User accounts and login
+- Real payment processing
+- Admin dashboard
+- Inventory management backend
+- Advanced analytics or real-time features
 
-- This is a frontend MVP demo project with mock or static data.
-- Payment and shipping are simulated in the UI.
-- No actual database or backend persistence is required in this version.
-- The main purpose is to validate the shopping flow and user experience.
-- Additional backend features can be added in a future phase after the MVP is approved.
+## Final Guidance
+
+Work in small steps, keep each commit focused, and make sure each task is complete before moving to the next. The project should feel like a polished demo, but it should remain intentionally lightweight and easy to extend later.

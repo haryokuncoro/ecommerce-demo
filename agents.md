@@ -12,13 +12,25 @@ This project is a Next.js e-commerce demo built with the App Router. Keep the im
 - Keep business logic simple for an MVP and avoid unnecessary complexity.
 - Do not introduce a real database or backend services unless explicitly requested.
 - Use mock/static data for demo flows such as products, cart, and transactions.
+- Use Shadcn UI as the default component system for reusable UI building blocks.
+- Prefer Radix UI primitives as the foundation for interactive components where appropriate.
 
 ## Folder Conventions
 
 - `app/` contains routes and page-level UI.
 - Keep route files such as `app/page.tsx` focused on composition.
-- Prefer splitting reusable UI into clearly named components under a `components/` folder when appropriate.
+- Put reusable UI primitives under `components/ui/`.
+- Reuse shared components from `components/ui` instead of creating one-off implementations.
+- Keep feature-level components in a clear `components/` structure when they represent specific screens or flows.
 - Put utility functions in a `lib/` or `utils/` folder if they are reused.
+
+## UI and Styling Standards
+
+- Build UI with Shadcn UI patterns and Tailwind styling.
+- Use Radix UI primitives for accessibility-focused behaviors like dialogs, dropdowns, popovers, and form controls.
+- Keep component composition consistent and reusable.
+- Prefer composing primitive and styled components rather than custom ad hoc markup.
+- Maintain accessible labels, focus handling, keyboard support, and consistent spacing.
 
 ## Next.js Best Practices
 
