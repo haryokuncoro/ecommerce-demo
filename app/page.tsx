@@ -1,103 +1,210 @@
-import Image from "next/image";
+"use client";
+
+import { useMemo, useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+
+type Product = {
+  id: number;
+  name: string;
+  category: string;
+  price: number;
+  rating: number;
+  description: string;
+  image: string;
+};
+
+const products: Product[] = [
+  {
+    id: 1,
+    name: "Aero Headphones",
+    category: "Audio",
+    price: 149,
+    rating: 4.8,
+    description: "Wireless noise-canceling headphones for daily listening.",
+    image:
+      "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: 2,
+    name: "Luma Smartwatch",
+    category: "Wearables",
+    price: 199,
+    rating: 4.7,
+    description: "Track fitness, messages, and workouts from your wrist.",
+    image:
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: 3,
+    name: "Terra Lamp",
+    category: "Home",
+    price: 89,
+    rating: 4.6,
+    description: "Minimal desk lamp with a warm, ambient glow.",
+    image:
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: 4,
+    name: "Summit Backpack",
+    category: "Travel",
+    price: 129,
+    rating: 4.9,
+    description: "A durable, everyday carry backpack for work and travel.",
+    image:
+      "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: 5,
+    name: "Peak Bottle",
+    category: "Lifestyle",
+    price: 34,
+    rating: 4.5,
+    description: "Insulated stainless steel bottle that keeps drinks cold.",
+    image:
+      "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: 6,
+    name: "Orbit Speaker",
+    category: "Audio",
+    price: 99,
+    rating: 4.7,
+    description: "Portable speaker with rich sound and a compact design.",
+    image:
+      "https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?auto=format&fit=crop&w=900&q=80",
+  },
+];
+
+const formatPrice = (value: number) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(value);
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [query, setQuery] = useState("");
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const filteredProducts = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+
+    if (!normalizedQuery) {
+      return products;
+    }
+
+    return products.filter(
+      (product) =>
+        product.name.toLowerCase().includes(normalizedQuery) ||
+        product.category.toLowerCase().includes(normalizedQuery)
+    );
+  }, [query]);
+
+  return (
+    <main className="min-h-screen bg-background text-foreground">
+      <header className="border-b border-border bg-background/90 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Storefront
+            </p>
+            <h1 className="text-2xl font-semibold tracking-tight">Northstar</h1>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Button variant="outline" size="sm">
+              Browse
+            </Button>
+            <Button variant="secondary" size="sm">
+              Cart (0)
+            </Button>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </header>
+
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-sm font-medium text-primary/80">New arrivals</p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+              Everyday essentials for modern life
+            </h2>
+          </div>
+
+          <div className="w-full max-w-sm">
+            <label htmlFor="product-search" className="mb-2 block text-sm font-medium text-muted-foreground">
+              Search products
+            </label>
+            <Input
+              id="product-search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search by name or category"
+              aria-label="Search products"
+            />
+          </div>
+        </div>
+
+        <div className="mb-6 flex items-center justify-between">
+          <p className="text-sm text-muted-foreground">
+            Showing {filteredProducts.length} product{filteredProducts.length === 1 ? "" : "s"}
+          </p>
+        </div>
+
+        {filteredProducts.length === 0 ? (
+          <Card className="border-dashed">
+            <CardContent className="flex min-h-52 items-center justify-center p-10 text-center">
+              <div>
+                <p className="text-lg font-medium">No products found</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Try searching for a different item or category.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {filteredProducts.map((product) => (
+              <Card key={product.id} className="overflow-hidden border-border/80 bg-card">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="h-56 w-full object-cover"
+                />
+                <CardHeader className="space-y-2">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                      {product.category}
+                    </span>
+                    <span className="text-sm font-medium text-amber-500">
+                      ★ {product.rating}
+                    </span>
+                  </div>
+                  <CardTitle>{product.name}</CardTitle>
+                  <CardDescription>{product.description}</CardDescription>
+                </CardHeader>
+                <CardContent className="pb-0">
+                  <p className="text-2xl font-semibold tracking-tight">
+                    {formatPrice(product.price)}
+                  </p>
+                </CardContent>
+                <CardFooter className="pt-5">
+                  <Button className="w-full">Add to cart</Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
   );
 }
