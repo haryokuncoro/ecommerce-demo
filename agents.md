@@ -19,6 +19,7 @@ This project is a Next.js e-commerce demo built with the App Router. Keep the im
 
 - `app/` contains routes and page-level UI.
 - Keep route files such as `app/page.tsx` focused on composition.
+- Do not put large sections of UI logic directly inside a page component; split the code into smaller reusable components inside `components/`.
 - Put reusable UI primitives under `components/ui/`.
 - Reuse shared components from `components/ui` instead of creating one-off implementations.
 - Keep feature-level components in a clear `components/` structure when they represent specific screens or flows.
