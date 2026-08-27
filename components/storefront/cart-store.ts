@@ -12,6 +12,7 @@ export type CartItem = {
 
 const STORAGE_KEY = "northstar-cart";
 const CART_EVENT = "northstar-cart-change";
+const EMPTY_CART: CartItem[] = [];
 
 function readCart(): CartItem[] {
   if (typeof window === "undefined") {
@@ -49,8 +50,8 @@ export function addToCart(product: {
       items.map((item) =>
         item.id === product.id
           ? { ...item, quantity: item.quantity + 1 }
-          : item
-      )
+          : item,
+      ),
     );
     return;
   }
@@ -73,7 +74,7 @@ export function updateQuantity(productId: number, delta: number) {
     .map((item) =>
       item.id === productId
         ? { ...item, quantity: Math.max(0, item.quantity + delta) }
-        : item
+        : item,
     )
     .filter((item) => item.quantity > 0);
 
@@ -105,6 +106,6 @@ export function useCart() {
       };
     },
     () => readCart(),
-    () => []
+    () => EMPTY_CART,
   );
 }

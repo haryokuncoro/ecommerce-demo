@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 
-import { getCartCount, useCart } from "./cart-store";
+import { useCart } from "./cart-store";
 
 export function SiteHeader() {
     const cartItems = useCart();
